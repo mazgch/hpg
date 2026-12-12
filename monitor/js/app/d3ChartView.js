@@ -572,11 +572,23 @@ export class D3ChartView {
         const { x, y, w, h, margin } = this.#layout;
         const { ctx } = this.#draw;
         const visible = this.#datasets.filter(ds => !ds.hidden);
-        legend.selectAll('span')
+        const labels = legend.selectAll('span')
             .data(visible)
-            .join('span')
-            .style('color', ds => ds.track.color())
-            .text(ds => `━━ ${ds.track.name}`);
+            .join(enter => {
+                const label = enter.append('span')
+                    .style('color', 'black')
+                    .style('font-weight', 'bold');
+                label.append('i')
+                    .style('display', 'inline-block')
+                    .style('width', '2em')
+                    .style('height', '3px')
+                    .style('vertical-align', 'middle')
+                    .style('margin-right', '0.4em');
+                label.append('b');
+                return label;
+            });
+        labels.select('i').style('background-color', ds => ds.track.color());
+        labels.select('b').text(ds => ds.track.name);
         const top = Math.max(24, legend.node().offsetHeight + 8);
         if (top !== margin.top) {
             this.#resize();
@@ -856,9 +868,7 @@ export class D3ChartView {
     #modeSelect
     #d3
     #datasets
-
     #chartModeButtons
-
 
     #draw = {
         root: undefined,

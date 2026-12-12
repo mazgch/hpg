@@ -263,6 +263,26 @@
 }
 
 .chartCfg {
-  top: 0.5em;
-  left: 0.5em;
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  white-space: nowrap;
+  padding: 0.5em 48px 0.75em 0.5em;
+}
+
+.chartCfg select {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 480px) {
+  .chartCfg label {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .chartCfg select {
+    flex: 1;
+  }
 }
