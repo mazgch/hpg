@@ -19,7 +19,7 @@ http://www.apache.org/licenses/LICENSE-2.0
 import { iconsExtend }      from './app/icons.js';
 import { MapView }          from './app/mapView.js';
 //import { MapView }        from './app/olMapView.js';
-import { ChartView }        from './app/chartView.js';
+import { ChartView }        from './app/d3ChartView.js';
 import { TableView }        from './app/tableView.js';
 import { PlacesManager }    from './app/placesManager.js';
 import { TrimPlayer }       from './app/trimPlayer.js';
